@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <link rel="icon" href="logo.png">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <title>K-GLOW — корейская косметика</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="top">Бесплатная доставка от 300 сом. · Пробники к каждому заказу · Только оригинальная продукция</div>
+    <header>
+        <div class="hd"><a class="logo" href="#home" onclick="return go('home')"><img src="logo.png" alt="K-GLOW"
+                    onerror="this.replaceWith('K-GLOW')"></a>
+            <div class="gs"><input id="gq" placeholder="Найти косметику" oninput="gSearch(this.value)"
+                    onkeydown="if(event.key=='Enter')gGo()" autocomplete="off"><button onclick="gGo()">Найти</button>
+                <div class="dd" id="gdd" style="display:none"></div>
+            </div>
+            <div class="acts"><span style="font-size:12px;color:var(--mut)"><i class="dot" id="dot"></i><span
+                        id="st"></span></span><button class="ic" id="ub" onclick="userBtn()">Войти</button><button
+                    class="ic" onclick="go('favorites')">Избранное <span class="badge" id="fc">0</span></button><button
+                    class="ic" onclick="toggleCart(true)">Корзина <span class="badge" id="cc">0</span></button></div>
+        </div>
+        <nav id="nav"><a href="#home" onclick="return go('home')">Главная</a><a href="#catalog"
+                onclick="S.cat='Все';S.q='';S.br=[];return go('catalog')">Каталог</a><a data-c="Уход за кожей"
+                href="#catalog" onclick="S.cat='Уход за кожей';S.q='';S.br=[];return go('catalog')">Уход за кожей</a><a
+                data-c="Макияж" href="#catalog"
+                onclick="S.cat='Макияж';S.q='';S.br=[];return go('catalog')">Макияж</a><a data-c="Волосы"
+                href="#catalog" onclick="S.cat='Волосы';S.q='';S.br=[];return go('catalog')">Волосы</a><a data-c="Маски"
+                href="#catalog" onclick="S.cat='Маски';S.q='';S.br=[];return go('catalog')">Маски</a><a
+                data-c="Солнцезащита" href="#catalog"
+                onclick="S.cat='Солнцезащита';S.q='';S.br=[];return go('catalog')">Солнцезащита</a><a href="#about"
+                onclick="return go('about')">О нас</a><a href="#contacts" onclick="return go('contacts')">Контакты</a>
+        </nav>
+    </header>
+    <main id="app"></main>
+    <footer>
+        <div class="fw">
+            <div><img class="flogo" src="logo.png" alt="K-GLOW">
+                <p>Корейская косметика с проверенными составами и доставкой по региону.</p>
+            </div>
+            <div>
+                <h5>Покупателям</h5><a onclick="go('catalog')">Каталог</a><a onclick="go('favorites')">Избранное</a><a
+                    onclick="toggleCart(true)">Корзина</a>
+            </div>
+            <div>
+                <h5>Компания</h5><a onclick="go('about')">О нас</a><a onclick="go('contacts')">Контакты</a>
+            </div>
+            <div>
+                <h5>Связь</h5>
+                <p>г. Худжанд, ул. Рудаки 1<br>+992 00 000 00 00<br>hello@k-glow.shop</p>
+            </div>
+        </div>
+        <div class="fb">© 2026 K-GLOW. Все права защищены.</div>
+    </footer>
+    <div class="ov" id="ov" onclick="if(event.target==this)closeAuth()">
+        <div class="modal auth">
+            <div class="aside">
+                <div class="logo2">K-GLOW</div>
+                <h3>Уход, выверенный до деталей</h3>
+                <ul>
+                    <li>Избранное и корзина в аккаунте</li>
+                    <li>История и статусы заказов</li>
+                    <li>Персональные предложения</li>
+                </ul>
+            </div>
+            <div class="form"><button class="x" onclick="closeAuth()">✕</button>
+                <div class="tabs2"><span id="tl" class="on" onclick="authMode('login')">Вход</span><span id="tr"
+                        onclick="authMode('reg')">Регистрация</span><i></i></div>
+                <h3 id="at_t">С возвращением</h3>
+                <p class="sub" id="at_s">Войдите, чтобы продолжить</p>
+                <div class="fld hide" id="nmw"><input id="a_name" placeholder=" " autocomplete="name"><label>Имя</label>
+                </div>
+                <div class="fld"><input id="a_email" type="email" placeholder=" "
+                        autocomplete="email"><label>Email</label></div>
+                <div class="fld"><input id="a_pass" type="password" placeholder=" " oninput="strength()"
+                        onkeydown="if(event.key=='Enter')doAuth()"><label>Пароль</label><button type="button"
+                        class="eye" onclick="togglePw()">Показать</button></div>
+                <div class="str" id="strw"><span><i id="stb"></i></span><small id="stt"></small></div>
+                <button class="btn" id="abtn" onclick="doAuth()">Войти</button>
+                <p class="sw" id="sw"></p>
+            </div>
+        </div>
+    </div>
+    <aside id="cart">
+        <div class="ch">Корзина <button class="ic" onclick="toggleCart(false)">✕</button></div>
+        <div id="cb"></div>
+        <div class="cf"><input id="ph" placeholder="Телефон"><input id="ad" placeholder="Адрес доставки">
+            <div class="tot"><span>Итого</span><span id="tt"></span></div><button class="btn" style="width:100%"
+                onclick="checkout()">Оформить заказ</button>
+        </div>
+    </aside>
+    <div class="ov" id="qv" onclick="if(event.target==this)closeQV()">
+        <div class="modal qv" id="qvb"></div>
+    </div>
+    <div id="toast"></div>
+    <script src="script.js"></script>
+</body>
+
+</html>
